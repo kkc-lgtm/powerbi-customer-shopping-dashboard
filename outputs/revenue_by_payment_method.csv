@@ -1,0 +1,7 @@
+payment_method,orders,revenue,average_order_value,average_rating
+Credit Card,671,40310,60.07,3.79
+PayPal,677,40109,59.25,3.75
+Cash,670,40002,59.7,3.75
+Debit Card,636,38742,60.92,3.76
+Venmo,634,37374,58.95,3.75
+Bank Transfer,612,36544,59.71,3.7

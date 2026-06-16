@@ -1,0 +1,5 @@
+season,orders,revenue,average_order_value,average_rating
+Fall,975,60018,61.56,3.73
+Spring,999,58679,58.74,3.79
+Winter,971,58607,60.36,3.75
+Summer,955,55777,58.41,3.73

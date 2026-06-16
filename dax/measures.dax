@@ -1,0 +1,82 @@
+-- Core KPIs
+Total Revenue = SUM(customer_shopping[purchase_amount])
+
+Total Orders = COUNTROWS(customer_shopping)
+
+Total Customers = DISTINCTCOUNT(customer_shopping[customer_id])
+
+Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Average Review Rating = AVERAGE(customer_shopping[review_rating])
+
+Subscription Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_shopping[customer_id]),
+    customer_shopping[subscription_status] = TRUE()
+)
+
+Subscription Rate = DIVIDE([Subscription Customers], [Total Customers])
+
+Discount or Promo Orders =
+CALCULATE(
+    [Total Orders],
+    customer_shopping[has_discount_or_promo] = TRUE()
+)
+
+Discount or Promo Rate = DIVIDE([Discount or Promo Orders], [Total Orders])
+
+Revenue from Subscribers =
+CALCULATE(
+    [Total Revenue],
+    customer_shopping[subscription_status] = TRUE()
+)
+
+Revenue from Non-Subscribers =
+CALCULATE(
+    [Total Revenue],
+    customer_shopping[subscription_status] = FALSE()
+)
+
+Subscriber Revenue Share = DIVIDE([Revenue from Subscribers], [Total Revenue])
+
+-- Ranking and comparisons
+Category Revenue Rank =
+RANKX(
+    ALL(customer_shopping[category]),
+    [Total Revenue],
+    ,
+    DESC
+)
+
+Location Revenue Rank =
+RANKX(
+    ALL(customer_shopping[location]),
+    [Total Revenue],
+    ,
+    DESC
+)
+
+Revenue Share =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL(customer_shopping))
+)
+
+-- Segmentation
+High Repeat Revenue =
+CALCULATE(
+    [Total Revenue],
+    customer_shopping[repeat_segment] = "High repeat"
+)
+
+High Repeat Revenue Share = DIVIDE([High Repeat Revenue], [Total Revenue])
+
+Average Previous Purchases = AVERAGE(customer_shopping[previous_purchases])
+
+Missing Review Rating Rows =
+CALCULATE(
+    [Total Orders],
+    customer_shopping[review_rating_missing] = TRUE()
+)
+
+Missing Review Rating Rate = DIVIDE([Missing Review Rating Rows], [Total Orders])

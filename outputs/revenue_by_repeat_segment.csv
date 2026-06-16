@@ -1,0 +1,4 @@
+repeat_segment,orders,revenue,average_order_value,average_rating
+Medium repeat,1575,93735,59.51,3.75
+Low repeat,1478,88311,59.75,3.75
+High repeat,847,51035,60.25,3.77

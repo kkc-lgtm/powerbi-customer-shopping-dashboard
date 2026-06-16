@@ -1,0 +1,10 @@
+metric,value
+orders,3900.0
+customers,3900.0
+total_revenue,233081.0
+average_order_value,59.76
+average_review_rating,3.75
+subscription_rate,0.27
+discount_or_promo_rate,0.43
+categories,4.0
+locations,50.0
